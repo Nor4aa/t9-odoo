@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_employee_view_tree_custom" model="ir.ui.view">
+        <field name="name">hr.employee.list.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="job_title"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_form_custom" model="ir.ui.view">
+        <field name="name">hr.employee.form.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <form string="Empleado">
+                <sheet>
+
+                    <group>
+                        <field name="name"/>
+                        <field name="job_title"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_employee_action_custom" model="ir.actions.act_window">
+        <field name="name">Empleados</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="hr_employee_menu_root" name="Mi Módulo">
+        <menuitem id="hr_employee_menu_employees"
+                  name="Empleados"
+                  action="hr_employee_action_custom"/>
+    </menuitem>
+
+</odoo>
